@@ -1,0 +1,45 @@
+# Git Global Ignore for ICMBio Projects
+
+## Dependencies
+**/node_modules
+package-lock.json
+yarn.lock
+
+## Build outputs
+**/out
+**/dist
+**/build
+**/bin
+**/obj
+*.binlog
+
+## IDE and Editor
+.vscode/
+.vs/
+*.code-workspace
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+## PCF and Power Platform specific
+**/generated
+**/*.cdsproj.user
+**/*.sln.user
+**/bin
+**/obj
+
+## Logs
+logs/
+*.log
+npm-debug.log*
+
+## Environment variables
+.env
+.env.local
+.env.*.local
+
+## Temporary files
+*.tmp
+*.bak

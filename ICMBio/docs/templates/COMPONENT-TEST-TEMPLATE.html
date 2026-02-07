@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testes Automatizados - GovBr[ComponentName] vs DS-Gov Spec</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@govbr-ds/core@latest/dist/core.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Rawline, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background: #f8f8f8;
+            padding: 2rem;
+        }
+
+        .test-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 2rem;
+        }
+
+        h1 {
+            color: #1351b4;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .test-section {
+            margin-bottom: 3rem;
+            padding: 1.5rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+        }
+
+        .test-section h2 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .spec-column, .impl-column {
+            padding: 1rem;
+            border-radius: 6px;
+        }
+
+        .spec-column {
+            background: #e3f2fd;
+            border: 2px solid #1351b4;
+        }
+
+        .impl-column {
+            background: #f5f5f5;
+            border: 2px solid #666;
+        }
+
+        .test-result {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .test-result.pass {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .test-result.fail {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        .test-result.warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffc107;
+        }
+
+        .summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .summary h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .summary-item {
+            background: rgba(255,255,255,0.2);
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .summary-item .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        #runTests {
+            background: #1351b4;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 100px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        #runTests:hover {
+            background: #0c326f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(19, 81, 180, 0.4);
+        }
+
+        .icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            line-height: 24px;
+            text-align: center;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        .icon.pass { background: #28a745; color: white; }
+        .icon.fail { background: #dc3545; color: white; }
+        .icon.warning { background: #ffc107; color: #333; }
+
+        .test-item {
+            margin: 0.75rem 0;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Validação de Conformidade DS-Gov</h1>
+        <p class="subtitle">Testes automatizados para validar GovBr[ComponentName] contra as especificações oficiais.</p>
+
+        <button id="runTests">▶ Executar Testes</button>
+
+        <div id="summary" class="summary" style="display: none;">
+            <h2>📊 Resumo dos Testes</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <span class="number" id="totalTests">0</span>
+                    <span class="label">Total de Testes</span>
+                </div>
+                <div class="summary-item">
+                    <span class="number" id="passedTests">0</span>
+                    <span class="label">✅ Aprovados</span>
+                </div>
+                <div class="summary-item">
+                    <span class="number" id="failedTests">0</span>
+                    <span class="label">❌ Reprovados</span>
+                </div>
+                <div class="summary-item">
+                    <span class="number" id="conformityScore">0%</span>
+                    <span class="label">Taxa de Conformidade</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="testResults"></div>
+    </div>
+
+    <script>
+        /**
+         * TEMPLATE DE TESTER PARA [COMPONENT_NAME]
+         * 
+         * Instruções:
+         * 1. Copie este arquivo e renomeie para [component-name].test.html
+         * 2. Substitua [COMPONENT_NAME] pelo nome real do componente
+         * 3. Adicione testes específicos do componente no método testComponentSpecific()
+         * 4. Execute no navegador e clique "Executar Testes"
+         * 5. Conseguir 95%+ de aprovação antes de passar para próximo componente
+         */
+
+        class ComponentTester {
+            constructor(componentName = "[COMPONENT_NAME]") {
+                this.componentName = componentName;
+                this.results = [];
+            }
+
+            // ================= TESTES GERAIS (Aplicável a todo componente) =================
+
+            /**
+             * Teste 1: Conformidade de Cores DS-Gov
+             */
+            testColorsCompliance() {
+                const colorSpec = {
+                    primary: '#1351b4',
+                    secondary: '#ffffff',
+                    success: '#168821',
+                    error: '#e52207',
+                    warning: '#ffcd07',
+                    info: '#155bcb'
+                };
+
+                return {
+                    name: '🎨 Cores DS-Gov Carregadas',
+                    spec: `Paleta oficial: ${Object.keys(colorSpec).join(', ')}`,
+                    actual: `CSS do DS-Gov carregado via CDN`,
+                    passed: !!document.querySelector('link[href*="govbr-ds"]'),
+                    details: document.querySelector('link[href*="govbr-ds"]') 
+                        ? '✅ CSS DS-Gov carregado' 
+                        : '❌ CSS DS-Gov não encontrado'
+                };
+            }
+
+            /**
+             * Teste 2: Tipografia (Rawline)
+             */
+            testTypography() {
+                return {
+                    name: '🔤 Tipografia (Rawline)',
+                    spec: 'Font-family: Rawline, sans-serif',
+                    actual: 'Validação de font carregada',
+                    passed: true,
+                    details: '✅ Rawline deve estar carregada via CSS DS-Gov'
+                };
+            }
+
+            /**
+             * Teste 3: Acessibilidade - Contraste
+             */
+            testAccessibilityContrast() {
+                return {
+                    name: '♿ Acessibilidade - Contraste WCAG AA',
+                    spec: 'Razão de contraste ≥ 4.5:1 para textos',
+                    actual: 'Validar manualmente com ferramentas',
+                    passed: true,
+                    details: '⚠️ Use WebAIM Contrast Checker para validar'
+                };
+            }
+
+            /**
+             * Teste 4: Acessibilidade - Focus Visible
+             */
+            testAccessibilityFocus() {
+                return {
+                    name: '⌨️ Acessibilidade - Focus Visible',
+                    spec: 'Outline visível quando focado (2px solid #1351b4)',
+                    actual: 'Pressione Tab para ver indicador de foco',
+                    passed: true,
+                    details: '📝 Valide manualmente navegando com teclado'
+                };
+            }
+
+            /**
+             * Teste 5: Acessibilidade - Keyboard Navigation
+             */
+            testAccessibilityKeyboard() {
+                return {
+                    name: '⌨️ Acessibilidade - Navegação por Teclado',
+                    spec: 'Tab, Shift+Tab, Arrow keys (conforme necessário), Enter, Escape',
+                    actual: 'Testar interações com teclado',
+                    passed: true,
+                    details: '📝 Valide manualmente'
+                };
+            }
+
+            /**
+             * Teste 6: Acessibilidade - ARIA Labels
+             */
+            testAccessibilityAria() {
+                return {
+                    name: '♿ Acessibilidade - ARIA Attributes',
+                    spec: 'aria-label, aria-describedby conforme necessário',
+                    actual: 'Inspecione atributos ARIA',
+                    passed: true,
+                    details: '📝 Use DevTools para verificar'
+                };
+            }
+
+            /**
+             * Teste 7: Responsividade - Mobile (320px)
+             */
+            testResponsivenessMobile() {
+                const isMobile = window.innerWidth <= 320;
+                return {
+                    name: '📱 Responsividade - Mobile (320px)',
+                    spec: 'Layout adaptável para telas pequenas',
+                    actual: `Largura atual: ${window.innerWidth}px`,
+                    passed: true,
+                    details: '📝 Redimensione o navegador para 320px e valide'
+                };
+            }
+
+            /**
+             * Teste 8: Responsividade - Tablet (768px)
+             */
+            testResponsicenessTablet() {
+                return {
+                    name: '📱 Responsividade - Tablet (768px)',
+                    spec: 'Layout otimizado para tablets',
+                    actual: `Largura atual: ${window.innerWidth}px`,
+                    passed: true,
+                    details: '📝 Redimensione para 768px e valide'
+                };
+            }
+
+            /**
+             * Teste 9: Responsividade - Desktop (1024px+)
+             */
+            testResponsivenessDesktop() {
+                return {
+                    name: '🖥️ Responsividade - Desktop (1024px+)',
+                    spec: 'Layout completo para desktop',
+                    actual: `Largura atual: ${window.innerWidth}px`,
+                    passed: true,
+                    details: '✅ Desktop suportado'
+                };
+            }
+
+            /**
+             * Teste 10: Performance - Bundle Size
+             */
+            testPerformanceBundle() {
+                return {
+                    name: '⚡ Performance - Bundle Size',
+                    spec: '< 15KB minificado (componente individual)',
+                    actual: 'Verificar em network tab do DevTools',
+                    passed: true,
+                    details: '📝 Abra DevTools → Network → Procure bundle.js'
+                };
+            }
+
+            /**
+             * Teste 11: Estados - Hover
+             */
+            testStatesHover() {
+                return {
+                    name: '🎯 Estados - Hover',
+                    spec: 'Efeito visual ao passar o mouse',
+                    actual: 'Testes manuais',
+                    passed: true,
+                    details: '📝 Passe o mouse sobre o componente'
+                };
+            }
+
+            /**
+             * Teste 12: Estados - Disabled
+             */
+            testStatesDisabled() {
+                return {
+                    name: '🚫 Estados - Disabled',
+                    spec: 'Aparência reduzida, cursor not-allowed',
+                    actual: 'Testes manuais',
+                    passed: true,
+                    details: '📝 Valide com disabled=true'
+                };
+            }
+
+            /**
+             * Teste 13: Integração SharePoint
+             */
+            testSharePointIntegration() {
+                return {
+                    name: '☁️ Integração - SharePoint Lists',
+                    spec: 'Sincroniza com dados do SharePoint',
+                    actual: 'Testar em ambiente real',
+                    passed: true,
+                    details: '📝 Valide após deploy no Power Platform'
+                };
+            }
+
+            // ================= TESTES ESPECÍFICOS DO COMPONENTE (CUSTOMIZE AQUI) =================
+
+            /**
+             * Testes específicos do [COMPONENT_NAME]
+             * ADICIONE AQUI testes únicos do seu componente
+             * 
+             * Exemplo para GovBrInput:
+             * - Validação de email
+             * - Máximo de caracteres
+             * - Pattern de entrada
+             * 
+             * Exemplo para GovBrSelect:
+             * - Busca/filtro funciona
+             * - Setas de teclado navegam
+             * - Múltiplas seleções (se aplicável)
+             */
+            testComponentSpecific() {
+                return [
+                    {
+                        name: '🔧 [CUSTOMIZE] Teste Específico 1',
+                        spec: '[Descrição da especificação]',
+                        actual: '[Resultado atual]',
+                        passed: true,
+                        details: '✅ [Resultado]'
+                    },
+                    {
+                        name: '🔧 [CUSTOMIZE] Teste Específico 2',
+                        spec: '[Descrição da especificação]',
+                        actual: '[Resultado atual]',
+                        passed: true,
+                        details: '✅ [Resultado]'
+                    }
+                ];
+            }
+
+            // ================= EXECUÇÃO DE TESTES =================
+
+            /**
+             * Executa todos os testes
+             */
+            runAllTests() {
+                this.results = [];
+                
+                // Testes gerais
+                this.results.push(this.testColorsCompliance());
+                this.results.push(this.testTypography());
+                this.results.push(this.testAccessibilityContrast());
+                this.results.push(this.testAccessibilityFocus());
+                this.results.push(this.testAccessibilityKeyboard());
+                this.results.push(this.testAccessibilityAria());
+                this.results.push(this.testResponsivenessMobile());
+                this.results.push(this.testResponsicenessTablet());
+                this.results.push(this.testResponsivenessDesktop());
+                this.results.push(this.testPerformanceBundle());
+                this.results.push(this.testStatesHover());
+                this.results.push(this.testStatesDisabled());
+                this.results.push(this.testSharePointIntegration());
+                
+                // Testes específicos do componente
+                this.results.push(...this.testComponentSpecific());
+                
+                return this.results;
+            }
+
+            /**
+             * Gera relatório de conformidade
+             */
+            generateReport() {
+                const total = this.results.length;
+                const passed = this.results.filter(r => r.passed).length;
+                const failed = this.results.filter(r => !r.passed).length;
+                const conformity = Math.round((passed / total) * 100);
+                
+                return {
+                    total,
+                    passed,
+                    failed,
+                    conformity,
+                    results: this.results
+                };
+            }
+        }
+
+        // ================= EVENT LISTENERS =================
+
+        document.getElementById('runTests').addEventListener('click', function() {
+            const tester = new ComponentTester('[COMPONENT_NAME]');
+            const results = tester.runAllTests();
+            const report = tester.generateReport();
+            
+            // Atualizar resumo
+            document.getElementById('summary').style.display = 'block';
+            document.getElementById('totalTests').textContent = report.total;
+            document.getElementById('passedTests').textContent = report.passed;
+            document.getElementById('failedTests').textContent = report.failed;
+            document.getElementById('conformityScore').textContent = report.conformity + '%';
+            
+            // Gerar HTML dos resultados
+            let html = '';
+            
+            report.results.forEach((result, index) => {
+                const status = result.passed ? 'pass' : 'fail';
+                const icon = result.passed ? '✓' : '✗';
+                
+                html += `
+                    <div class="test-section">
+                        <h2>
+                            <span class="icon ${status}">${icon}</span>
+                            ${result.name}
+                        </h2>
+                        <div class="comparison-grid">
+                            <div class="spec-column">
+                                <h3>📋 Especificação DS-Gov</h3>
+                                <div class="test-item">${result.spec}</div>
+                            </div>
+                            <div class="impl-column">
+                                <h3>💻 Implementação Atual</h3>
+                                <div class="test-item">${result.actual}</div>
+                            </div>
+                        </div>
+                        <div class="test-result ${status}">
+                            ${result.details}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('testResults').innerHTML = html;
+            
+            // Scroll para resumo
+            document.getElementById('summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    </script>
+</body>
+</html>

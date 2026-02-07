@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="ICMBio" constructor="GovBrInput" version="1.0.0" 
+           display-name-key="Campo de Entrada GOV.BR" 
+           description-key="Campo de entrada padrão do Design System do Governo Federal" 
+           control-type="standard">
+    
+    <external-service-usage enabled="true">
+      <domain>cdn.jsdelivr.net</domain>
+    </external-service-usage>
+
+    <!-- Propriedade: Valor do Campo -->
+    <property name="inputValue" 
+              display-name-key="Valor" 
+              description-key="Valor do campo de entrada" 
+              of-type="SingleLine.Text" 
+              usage="bound" 
+              required="true" />
+    
+    <!-- Propriedade: Tipo de Input -->
+    <property name="inputType" 
+              display-name-key="Tipo de Campo" 
+              description-key="Tipo de validação e entrada (text, email, tel, url, password)" 
+              of-type="Enum" 
+              usage="input" 
+              required="false">
+      <value name="text" display-name-key="Texto">text</value>
+      <value name="email" display-name-key="Email">email</value>
+      <value name="tel" display-name-key="Telefone">tel</value>
+      <value name="url" display-name-key="URL">url</value>
+      <value name="password" display-name-key="Senha">password</value>
+    </property>
+
+    <!-- Propriedade: Rótulo do Campo -->
+    <property name="label" 
+              display-name-key="Rótulo" 
+              description-key="Texto do rótulo exibido acima do campo" 
+              of-type="SingleLine.Text" 
+              usage="input" 
+              required="false" />
+
+    <!-- Propriedade: Placeholder -->
+    <property name="placeholder" 
+              display-name-key="Placeholder" 
+              description-key="Texto de dica dentro do campo" 
+              of-type="SingleLine.Text" 
+              usage="input" 
+              required="false" />
+
+    <!-- Propriedade: Texto de Ajuda -->
+    <property name="helperText" 
+              display-name-key="Texto de Ajuda" 
+              description-key="Texto descritivo abaixo do campo" 
+              of-type="SingleLine.Text" 
+              usage="input" 
+              required="false" />
+
+    <!-- Propriedade: Mensagem de Erro -->
+    <property name="errorMessage" 
+              display-name-key="Mensagem de Erro" 
+              description-key="Mensagem exibida em caso de erro de validação" 
+              of-type="SingleLine.Text" 
+              usage="input" 
+              required="false" />
+
+    <!-- Propriedade: Obrigatório -->
+    <property name="isRequired" 
+              display-name-key="Obrigatório" 
+              description-key="Campo obrigatório" 
+              of-type="SingleLine.Text" 
+              usage="input" 
+              required="false" />
+
+    <!-- Propriedade: Desabilitado -->
+    <property name="isDisabled" 
+              display-name-key="Desabilitado" 
+              description-key="Desabilitar o campo de entrada" 
+              of-type="SingleLine.Text" 
+              usage="input" 
+              required="false" />
+
+    <!-- Propriedade: Leitura-apenas -->
+    <property name="isReadOnly" 
+              display-name-key="Somente Leitura" 
+              description-key="Campo em modo somente leitura" 
+              of-type="SingleLine.Text" 
+              usage="input" 
+              required="false" />
+
+    <!-- Evento: Ao Alterar -->
+    <property name="onChange" 
+              display-name-key="Ao Alterar" 
+              description-key="Valor emitido quando o campo é alterado" 
+              of-type="SingleLine.Text" 
+              usage="output" />
+
+    <!-- Evento: Ao Sair do Campo -->
+    <property name="onBlur" 
+              display-name-key="Ao Desfocar" 
+              description-key="Disparado quando o foco sai do campo" 
+              of-type="SingleLine.Text" 
+              usage="output" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+    </resources>
+  </control>
+</manifest>

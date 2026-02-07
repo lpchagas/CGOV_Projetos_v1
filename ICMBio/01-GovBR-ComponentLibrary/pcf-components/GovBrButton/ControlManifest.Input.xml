@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="ICMBio" constructor="GovBrButton" version="1.0.0" 
+           display-name-key="Botão GOV.BR" 
+           description-key="Botão padrão do Design System do Governo Federal" 
+           control-type="standard">
+    
+    <external-service-usage enabled="true">
+      <domain>cdn.jsdelivr.net</domain>
+    </external-service-usage>
+
+    <!-- Propriedade: Texto do Botão -->
+    <property name="buttonText" 
+              display-name-key="Texto do Botão" 
+              description-key="Texto exibido no botão" 
+              of-type="SingleLine.Text" 
+              usage="bound" 
+              required="true" />
+    
+    <!-- Propriedade: Tipo de Botão (Estilo) -->
+    <property name="buttonType" 
+              display-name-key="Tipo de Botão" 
+              description-key="Estilo visual do botão (primary, secondary, tertiary)" 
+              of-type="Enum" 
+              usage="input" 
+              required="false">
+      <value name="primary" display-name-key="Primário">primary</value>
+      <value name="secondary" display-name-key="Secundário">secondary</value>
+      <value name="tertiary" display-name-key="Terciário">tertiary</value>
+    </property>
+    
+    <!-- Propriedade: Evento ao Clicar (Saída) -->
+    <property name="onClick" 
+              display-name-key="Ao Clicar" 
+              description-key="Timestamp retornado quando o botão é clicado" 
+              of-type="SingleLine.Text" 
+              usage="output" />
+    
+    <resources>
+      <code path="index.ts" order="1"/>
+    </resources>  </control>
+</manifest>
