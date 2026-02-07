@@ -30,6 +30,10 @@ jobs:
         working-directory: 01-GovBR-ComponentLibrary/pcf-components
         run: npm install
 
+      - name: Lint PCF components
+        working-directory: 01-GovBR-ComponentLibrary/pcf-components
+        run: npm run lint
+
       - name: Build PCF components
         working-directory: 01-GovBR-ComponentLibrary/pcf-components
         run: npm run build

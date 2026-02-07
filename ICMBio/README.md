@@ -1,6 +1,8 @@
 # ICMBio - Projeto GovBR Component Library
 
 [![CI](https://github.com/lpchagas/CGOV_Projetos_v1/actions/workflows/ci.yml/badge.svg)](https://github.com/lpchagas/CGOV_Projetos_v1/actions/workflows/ci.yml)
+[![Lint](https://github.com/lpchagas/CGOV_Projetos_v1/actions/workflows/lint.yml/badge.svg)](https://github.com/lpchagas/CGOV_Projetos_v1/actions/workflows/lint.yml)
+![Coverage](https://img.shields.io/badge/coverage-n%2Fa-lightgrey)
 
 > **Componentes PCF compatíveis com Design System do Governo Federal**  
 > **Versão**: 2.0 | **Data**: 07/02/2026
