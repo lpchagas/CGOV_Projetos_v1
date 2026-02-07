@@ -1,5 +1,7 @@
 # ICMBio - Projeto GovBR Component Library
 
+[![CI](https://github.com/lpchagas/CGOV_Projetos_v1/actions/workflows/ci.yml/badge.svg)](https://github.com/lpchagas/CGOV_Projetos_v1/actions/workflows/ci.yml)
+
 > **Componentes PCF compatíveis com Design System do Governo Federal**  
 > **Versão**: 2.0 | **Data**: 07/02/2026
 
@@ -12,10 +14,6 @@
 2. **[docs/INDEX.md](docs/INDEX.md)** — Mapa de navegação por perfil (10 min)
 
 ---
-
-## 📚 Documentação Completa
-
-Toda a documentação está organizada na pasta **`docs/`** em ordem de leitura:
 
 ## 📚 Documentação Completa
 
@@ -140,15 +138,21 @@ npm run build
 # 4. ✅ Sucesso! Componente em out/controls/
 ```
 
-**Próximo passo**: Leia [docs/02-SETUP-GUIDE.md](docs/02-SETUP-GUIDE.md) para setup completo.
+**Próximo passo**: Leia [docs/setup/02-SETUP-GUIDE.md](docs/setup/02-SETUP-GUIDE.md) para setup completo.
 
 ---
 
 ## 📞 Suporte
 
 - **Documentação**: [docs/](docs/)
-- **Problemas**: [docs/06-TROUBLESHOOTING.md](docs/06-TROUBLESHOOTING.md)
+- **Problemas**: [docs/technical/06-TROUBLESHOOTING.md](docs/technical/06-TROUBLESHOOTING.md)
 - **Contato**: CGGE/ICMBio - cgge@icmbio.gov.br
+
+---
+
+## 🤝 Contribuição
+
+Veja as diretrizes em [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
